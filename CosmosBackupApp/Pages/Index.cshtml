@@ -1,0 +1,46 @@
+@page
+@model CosmosBackupApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Cosmos DB Backup";
+}
+
+<h1>Cosmos DB Backup</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label" for="ConnectionString">Connection String</label>
+        <input class="form-control" asp-for="Form.ConnectionString" id="ConnectionString" type="password" placeholder="AccountEndpoint=...;AccountKey=...;" />
+        <span class="text-danger" asp-validation-for="Form.ConnectionString"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="DatabaseId">Database Id</label>
+        <input class="form-control" asp-for="Form.DatabaseId" id="DatabaseId" />
+        <span class="text-danger" asp-validation-for="Form.DatabaseId"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="ContainerId">Container Id</label>
+        <input class="form-control" asp-for="Form.ContainerId" id="ContainerId" />
+        <span class="text-danger" asp-validation-for="Form.ContainerId"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="BackupDirectory">Backup Directory (optional)</label>
+        <input class="form-control" asp-for="Form.BackupDirectory" id="BackupDirectory" placeholder="/workspace/CosmosBackupApp/Backups" />
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit" formaction="?handler=Save">Save Settings</button>
+        <button class="btn btn-secondary" type="submit" formaction="?handler=RunBackup">Run Backup Now</button>
+    </div>
+</form>
+
+<hr />
+
+<div>
+    <p><strong>Status:</strong> @Model.StatusMessage</p>
+    @if (Model.LastSuccessAt is not null)
+    {
+        <p><strong>Last success:</strong> @Model.LastSuccessAt</p>
+    }
+    <p><strong>Documents exported (last):</strong> @Model.LastDocumentsExported</p>
+</div>
+
+<partial name="_ValidationScriptsPartial" />
